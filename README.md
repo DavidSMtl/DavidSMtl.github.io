@@ -1,16 +1,20 @@
-## Hi there 👋
+# David Suárez Martel — Portfolio
 
-<!--
-**DavidSMtl/DavidSMtl** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Personal portfolio built with Astro and deployed on GitHub Pages.
 
-Here are some ideas to get you started:
+## Local development
+```bash
+npm install
+npm run dev
+```
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Production build
+```bash
+npm run build
+npm run preview
+```
+
+## GitHub Pages
+In repository **Settings → Pages**, choose **GitHub Actions** as the deployment source. The workflow in `.github/workflows/deploy.yml` publishes the `dist/` folder on every push to `main`.
+
+Edit `src/pages/index.astro` to update the biography, projects, technologies and contact information.
