@@ -8,14 +8,14 @@
 
   --background: #090b13;
   --text: #f2f5fb;
-  --muted: #aab6c8;
-  --subtle: #718198;
+  --muted: #b7c3d4;
+  --subtle: #8797ad;
 
-  --blue: #64aaff;
-  --blue-bright: #83bdff;
+  --blue: #70b1ff;
+  --blue-bright: #91c5ff;
   --cyan: #75d7e8;
 
-  --border: rgba(170, 190, 220, 0.15);
+  --border: rgba(170, 190, 220, 0.17);
 
   --content-width: 1200px;
   --header-height: 76px;
@@ -44,7 +44,7 @@ body {
   background: var(--background);
   color: var(--text);
 
-  font-size: 16px;
+  font-size: 17px;
 }
 
 body::before {
@@ -52,7 +52,6 @@ body::before {
   z-index: -1;
   inset: 0;
   pointer-events: none;
-
   content: "";
 
   background:
@@ -86,7 +85,7 @@ a {
 
 
 /* =========================================================
-   2. STICKY HEADER
+   2. HEADER AND NAVIGATION
    ========================================================= */
 
 .site-header {
@@ -97,9 +96,9 @@ a {
   width: 100%;
   height: var(--header-height);
 
-  border-bottom: 1px solid rgba(170, 190, 220, 0.12);
+  border-bottom: 1px solid var(--border);
 
-  background: rgba(8, 12, 21, 0.78);
+  background: rgba(8, 12, 21, 0.82);
 
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -120,7 +119,7 @@ a {
 
 .brand-mark {
   color: var(--text);
-  font-size: 28px;
+  font-size: 29px;
   font-weight: 700;
   letter-spacing: -0.09em;
 }
@@ -131,8 +130,9 @@ a {
 
 .brand-name {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
 }
 
 nav {
@@ -141,7 +141,7 @@ nav {
   gap: 34px;
 
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -156,6 +156,7 @@ nav a:hover {
 .nav-contact {
   padding: 10px 15px;
   border: 1px solid var(--border);
+  color: var(--text);
 }
 
 .nav-contact span {
@@ -191,13 +192,14 @@ nav a:hover {
 .visual-caption,
 .contact-eyebrow {
   font-family: "IBM Plex Mono", monospace;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
 }
 
 .eyebrow {
   margin: 0;
   color: var(--blue-bright);
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .eyebrow span {
@@ -231,12 +233,13 @@ nav a:hover {
   margin: 0;
 
   color: var(--muted);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.85;
 }
 
 .hero-lead strong {
   color: var(--text);
+  font-weight: 700;
 }
 
 .hero-actions {
@@ -256,7 +259,7 @@ nav a:hover {
 
   padding: 15px 19px;
 
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 
   transition:
@@ -278,7 +281,7 @@ nav a:hover {
 
 .text-link {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   transition: color 180ms ease;
 }
@@ -300,17 +303,20 @@ nav a:hover {
   gap: 7px;
 
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .meta-label {
   color: var(--subtle);
-  font-size: 9px;
+  font-size: 10px;
+  font-weight: 600;
 }
 
 
 /* =========================================================
    4. HERO VISUAL
+   Hidden on narrow screens in the mobile section.
    ========================================================= */
 
 .hero-visual {
@@ -344,7 +350,6 @@ nav a:hover {
     linear-gradient(90deg, rgba(130, 165, 205, 0.075) 1px, transparent 1px);
 
   background-size: 36px 36px;
-
   mask-image: radial-gradient(ellipse, black, transparent 76%);
 }
 
@@ -466,7 +471,6 @@ nav a:hover {
   overflow: hidden;
 
   border-block: 1px solid var(--border);
-
   background: rgba(10, 15, 25, 0.44);
 }
 
@@ -493,18 +497,19 @@ nav a:hover {
 }
 
 .ticker-group span {
-  color: #aabbd2;
+  color: #bdcce0;
 
   font-family: "IBM Plex Mono", monospace;
-  font-size: 12px;
-  letter-spacing: 0.16em;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
 
   white-space: nowrap;
 }
 
 .ticker-group i {
   color: var(--blue);
-  font-size: 16px;
+  font-size: 17px;
   font-style: normal;
 }
 
@@ -537,7 +542,8 @@ nav a:hover {
   gap: 18px;
 
   color: var(--blue);
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .section-rule {
@@ -549,7 +555,7 @@ nav a:hover {
 
 .section-aside {
   color: var(--subtle);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .section-heading {
@@ -577,13 +583,13 @@ nav a:hover {
   margin: 0 0 5px;
 
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
 
 /* =========================================================
-   7. ABOUT & EXPERIENCE
+   7. ABOUT, EXPERIENCE AND LANGUAGES
    ========================================================= */
 
 .about-grid {
@@ -595,11 +601,16 @@ nav a:hover {
 }
 
 .about-copy p {
-  margin: 0 0 15px;
+  margin: 0 0 16px;
 
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.85;
+}
+
+.about-copy strong {
+  color: var(--text);
+  font-weight: 700;
 }
 
 .availability {
@@ -625,16 +636,18 @@ nav a:hover {
 .experience-item {
   display: grid;
   align-content: start;
-  gap: 7px;
+  gap: 8px;
 }
 
 .experience-item strong {
-  font-size: 13px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .experience-item > span:last-child {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -652,11 +665,12 @@ nav a:hover {
   align-items: center;
   gap: 9px;
 
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .language-row strong {
   color: var(--text);
+  font-weight: 700;
 }
 
 .language-row div span {
@@ -700,18 +714,21 @@ nav a:hover {
   padding-top: 3px;
 
   color: var(--subtle);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .project-category {
   color: var(--cyan);
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .project-content h3 {
-  margin: 7px 0 8px;
+  margin: 7px 0 9px;
 
-  font-size: 23px;
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 700;
   letter-spacing: -0.045em;
 }
 
@@ -720,8 +737,8 @@ nav a:hover {
   margin: 0;
 
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.75;
+  font-size: 15px;
+  line-height: 1.8;
 }
 
 .technology-tags {
@@ -729,18 +746,19 @@ nav a:hover {
   flex-wrap: wrap;
   gap: 8px;
 
-  margin-top: 13px;
+  margin-top: 15px;
 }
 
 .technology-tags span {
-  padding: 6px 9px;
+  padding: 7px 10px;
 
   border: 1px solid var(--border);
 
-  color: #b7c8dd;
+  color: #c3d1e4;
 
   font-family: "IBM Plex Mono", monospace;
-  font-size: 9px;
+  font-size: 11px;
+  font-weight: 500;
 }
 
 .project-link {
@@ -751,7 +769,7 @@ nav a:hover {
   padding-top: 3px;
 
   color: var(--blue-bright);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 
@@ -766,13 +784,13 @@ nav a:hover {
 }
 
 .project-link b {
-  font-size: 18px;
+  font-size: 19px;
 }
 
 .project-status {
   color: var(--subtle);
   font-family: "IBM Plex Mono", monospace;
-  font-size: 9px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
@@ -794,8 +812,8 @@ nav a:hover {
   align-items: start;
   gap: 20px;
 
-  min-height: 92px;
-  padding: 20px 22px;
+  min-height: 100px;
+  padding: 22px;
 
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -814,20 +832,25 @@ nav a:hover {
   padding-top: 2px;
 
   color: var(--blue);
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .skill-card h3 {
-  margin: 0 0 7px;
-  font-size: 14px;
+  margin: 0 0 8px;
+
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .skill-card p {
   margin: 0;
 
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.65;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
 }
 
 
@@ -862,7 +885,8 @@ nav a:hover {
 
 .contact-eyebrow {
   color: var(--blue-bright);
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .contact-panel h2 {
@@ -875,8 +899,13 @@ nav a:hover {
   margin: 13px 0 0;
 
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
+}
+
+.contact-panel p strong {
+  color: var(--text);
+  font-weight: 700;
 }
 
 .contact-links {
@@ -889,11 +918,11 @@ nav a:hover {
   align-items: center;
   justify-content: space-between;
 
-  padding: 13px 0;
+  padding: 14px 0;
 
   border-bottom: 1px solid var(--border);
 
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 
   transition: color 180ms ease;
@@ -925,7 +954,7 @@ nav a:hover {
   color: var(--subtle);
 
   font-family: "IBM Plex Mono", monospace;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .site-footer .brand-mark {
@@ -967,7 +996,7 @@ nav a:hover {
 
 
 /* =========================================================
-   13. HERO & ORBIT ANIMATIONS
+   13. HERO AND ORBIT ANIMATIONS
    ========================================================= */
 
 @keyframes rise-in {
@@ -1006,11 +1035,10 @@ nav a:hover {
 
 
 /* =========================================================
-   14. RESPONSIVE — TABLETS
+   14. TABLET LAYOUT
    ========================================================= */
 
 @media (max-width: 900px) {
-
   :root {
     --header-height: 70px;
   }
@@ -1048,16 +1076,14 @@ nav a:hover {
   .project-action {
     grid-column: 2;
   }
-
 }
 
 
 /* =========================================================
-   15. RESPONSIVE — MOBILE
+   15. MOBILE AND NARROW VIEWPORTS
    ========================================================= */
 
-@media (max-width: 650px) {
-
+@media (max-width: 700px) {
   :root {
     --header-height: 66px;
   }
@@ -1066,75 +1092,41 @@ nav a:hover {
     width: calc(100% - 36px);
   }
 
-  .brand {
-    gap: 8px;
-  }
-
-  .brand-mark {
-    font-size: 24px;
-  }
-
-  .brand-name {
-    font-size: 8px;
-  }
-
-  nav {
-    gap: 14px;
-    font-size: 11px;
-  }
-
-  nav a:first-child,
-  nav a:nth-child(3) {
-    display: none;
-  }
-
-  .nav-contact {
-    padding: 8px 10px;
-  }
-
+  /* Simplify the hero: remove the large square illustration. */
   .hero {
     grid-template-columns: 1fr;
-    gap: 34px;
+    gap: 0;
 
     min-height: auto;
-    padding-block: 58px 42px;
-  }
-
-  .hero h1 {
-    font-size: clamp(44px, 11vw, 60px);
-  }
-
-  .hero-lead {
-    font-size: 14px;
-  }
-
-  .hero-meta {
-    gap: 24px;
-    margin-top: 35px;
+    padding-block: 48px 42px;
   }
 
   .hero-visual {
-    min-height: 300px;
+    display: none;
   }
 
-  .orbit-one {
-    width: 245px;
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(43px, 10vw, 58px);
   }
 
-  .orbit-two {
-    height: 260px;
+  .hero-lead {
+    max-width: 100%;
+    font-size: 16px;
+    line-height: 1.8;
   }
 
-  .node-one {
-    left: 14px;
+  .hero-actions {
+    gap: 18px;
   }
 
-  .node-two {
-    right: 12px;
+  .hero-meta {
+    gap: 22px;
+    margin-top: 34px;
   }
 
-  .node-three {
-    left: 28px;
+  .hero-meta div {
+    font-size: 13px;
   }
 
   .ticker {
@@ -1147,7 +1139,7 @@ nav a:hover {
   }
 
   .ticker-group span {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .section {
@@ -1158,6 +1150,7 @@ nav a:hover {
     align-items: start;
     flex-direction: column;
     gap: 14px;
+
     padding-block: 25px 22px;
   }
 
@@ -1167,7 +1160,7 @@ nav a:hover {
   }
 
   .section-heading p {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .about-grid {
@@ -1177,7 +1170,8 @@ nav a:hover {
   }
 
   .about-copy p {
-    font-size: 13px;
+    font-size: 15px;
+    line-height: 1.8;
   }
 
   .experience-grid {
@@ -1186,10 +1180,22 @@ nav a:hover {
     margin-top: 25px;
   }
 
+  .experience-item strong {
+    font-size: 14px;
+  }
+
+  .experience-item > span:last-child {
+    font-size: 13px;
+  }
+
   .language-row {
     align-items: start;
     flex-direction: column;
     gap: 14px;
+  }
+
+  .language-row > div {
+    font-size: 14px;
   }
 
   .project-card {
@@ -1199,11 +1205,20 @@ nav a:hover {
   }
 
   .project-content h3 {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .project-content p {
-    font-size: 12px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .project-category {
+    font-size: 10px;
+  }
+
+  .technology-tags span {
+    font-size: 10px;
   }
 
   .project-action {
@@ -1219,8 +1234,16 @@ nav a:hover {
   }
 
   .skill-card {
-    min-height: 80px;
+    min-height: 85px;
     padding: 18px;
+  }
+
+  .skill-card h3 {
+    font-size: 15px;
+  }
+
+  .skill-card p {
+    font-size: 13px;
   }
 
   .contact-section {
@@ -1232,6 +1255,7 @@ nav a:hover {
     align-items: start;
     flex-direction: column;
     gap: 25px;
+
     padding: 26px 22px;
   }
 
@@ -1239,8 +1263,16 @@ nav a:hover {
     font-size: 40px;
   }
 
+  .contact-panel p {
+    font-size: 14px;
+  }
+
   .contact-links {
     width: 100%;
+  }
+
+  .contact-links a {
+    font-size: 14px;
   }
 
   .site-footer {
@@ -1256,16 +1288,77 @@ nav a:hover {
   .site-footer > *:nth-child(even) {
     text-align: right;
   }
-
 }
 
 
 /* =========================================================
-   16. ACCESSIBILITY — REDUCED MOTION
+   16. VERY SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 400px) {
+  .wrap {
+    width: calc(100% - 30px);
+  }
+
+  .brand-name {
+    font-size: 7px;
+  }
+
+  nav {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero-lead {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    gap: 14px;
+  }
+
+  .button {
+    padding: 13px 15px;
+    font-size: 13px;
+  }
+
+  .section-heading h2,
+  .about-grid h2 {
+    font-size: 39px;
+  }
+
+  .project-card {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .project-content h3 {
+    font-size: 18px;
+  }
+
+  .project-content p {
+    font-size: 13px;
+  }
+
+  .contact-panel {
+    padding: 22px 18px;
+  }
+
+  .contact-panel h2 {
+    font-size: 36px;
+  }
+}
+
+
+/* =========================================================
+   17. ACCESSIBILITY — REDUCED MOTION
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   html {
     scroll-behavior: auto;
   }
@@ -1284,5 +1377,4 @@ nav a:hover {
     transform: none;
     transition: none;
   }
-
 }
