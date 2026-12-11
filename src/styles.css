@@ -1,5 +1,6 @@
+
 /* =========================================================
-   1. DESIGN TOKENS & RESET
+   1. VARIABLES AND GLOBAL STYLES
    ========================================================= */
 
 :root {
@@ -15,6 +16,7 @@
   --cyan: #75d7e8;
 
   --border: rgba(170, 190, 220, 0.15);
+
   --content-width: 1200px;
   --header-height: 76px;
 
@@ -38,28 +40,30 @@ body {
   margin: 0;
   overflow-x: hidden;
   isolation: isolate;
+
   background: var(--background);
   color: var(--text);
+
   font-size: 16px;
 }
 
-/* Subtle central colour bloom, over a dark base. */
 body::before {
   position: fixed;
   z-index: -1;
   inset: 0;
   pointer-events: none;
+
   content: "";
+
   background:
     radial-gradient(
       ellipse 78% 58% at 50% 8%,
-      rgba(48, 91, 158, 0.25) 0%,
-      rgba(29, 57, 105, 0.15) 36%,
+      rgba(48, 91, 158, 0.25),
       transparent 72%
     ),
     radial-gradient(
       ellipse 62% 48% at 50% 43%,
-      rgba(21, 64, 112, 0.12) 0%,
+      rgba(21, 64, 112, 0.12),
       transparent 74%
     ),
     linear-gradient(
@@ -75,11 +79,6 @@ a {
   text-decoration: none;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
 .wrap {
   width: min(var(--content-width), calc(100% - 72px));
   margin-inline: auto;
@@ -87,18 +86,21 @@ a {
 
 
 /* =========================================================
-   2. STICKY HEADER & NAVIGATION
+   2. STICKY HEADER
    ========================================================= */
 
 .site-header {
   position: sticky;
   z-index: 1000;
   top: 0;
+
   width: 100%;
   height: var(--header-height);
 
   border-bottom: 1px solid rgba(170, 190, 220, 0.12);
+
   background: rgba(8, 12, 21, 0.78);
+
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -147,15 +149,13 @@ nav a {
   transition: color 180ms ease;
 }
 
-nav a:hover,
-.text-link:hover {
+nav a:hover {
   color: var(--blue-bright);
 }
 
 .nav-contact {
   padding: 10px 15px;
   border: 1px solid var(--border);
-  color: var(--text);
 }
 
 .nav-contact span {
@@ -165,7 +165,7 @@ nav a:hover,
 
 
 /* =========================================================
-   3. HERO / INTRODUCTION
+   3. HERO
    ========================================================= */
 
 .hero {
@@ -237,7 +237,6 @@ nav a:hover,
 
 .hero-lead strong {
   color: var(--text);
-  font-weight: 700;
 }
 
 .hero-actions {
@@ -245,6 +244,7 @@ nav a:hover,
   flex-wrap: wrap;
   align-items: center;
   gap: 25px;
+
   margin-top: 29px;
 }
 
@@ -283,10 +283,15 @@ nav a:hover,
   transition: color 180ms ease;
 }
 
+.text-link:hover {
+  color: var(--blue-bright);
+}
+
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 44px;
+
   margin-top: 48px;
 }
 
@@ -310,6 +315,7 @@ nav a:hover,
 
 .hero-visual {
   position: relative;
+
   display: grid;
   place-items: center;
 
@@ -317,6 +323,7 @@ nav a:hover,
   overflow: hidden;
 
   border: 1px solid var(--border);
+
   background:
     radial-gradient(
       ellipse at 50% 48%,
@@ -325,7 +332,7 @@ nav a:hover,
     ),
     rgba(12, 20, 34, 0.3);
 
-  animation: visual-enter 1.1s 120ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: visual-enter 1.1s 120ms both;
 }
 
 .visual-grid {
@@ -337,13 +344,16 @@ nav a:hover,
     linear-gradient(90deg, rgba(130, 165, 205, 0.075) 1px, transparent 1px);
 
   background-size: 36px 36px;
+
   mask-image: radial-gradient(ellipse, black, transparent 76%);
 }
 
 .visual-orbit {
   position: absolute;
+
   border: 1px solid rgba(100, 170, 255, 0.4);
   border-radius: 50%;
+
   animation: orbit-turn 24s linear infinite;
 }
 
@@ -356,14 +366,17 @@ nav a:hover,
 .orbit-two {
   width: 235px;
   height: 310px;
+
   border-color: rgba(117, 215, 232, 0.28);
   animation-direction: reverse;
 }
 
 .visual-core {
   z-index: 2;
+
   display: grid;
   place-content: center;
+
   width: 126px;
   height: 126px;
 
@@ -371,6 +384,7 @@ nav a:hover,
   border-radius: 50%;
 
   background: linear-gradient(145deg, #1a426c, #0b1729);
+
   box-shadow:
     0 0 55px rgba(57, 143, 223, 0.22),
     inset 0 0 28px rgba(100, 170, 255, 0.13);
@@ -385,6 +399,7 @@ nav a:hover,
 
 .visual-core span {
   margin-top: 4px;
+
   color: var(--cyan);
   font-family: "IBM Plex Mono", monospace;
   font-size: 8px;
@@ -395,9 +410,11 @@ nav a:hover,
 .visual-node {
   position: absolute;
   z-index: 3;
+
   padding: 9px 12px;
 
   border: 1px solid rgba(100, 170, 255, 0.42);
+
   background: #101f33;
 
   color: var(--blue-bright);
@@ -430,29 +447,33 @@ nav a:hover,
   position: absolute;
   right: 16px;
   bottom: 14px;
+
   color: var(--subtle);
   font-size: 8px;
 }
 
 
 /* =========================================================
-   5. CONTINUOUS TECHNOLOGY TICKER
+   5. TECHNOLOGY TICKER
    ========================================================= */
 
 .ticker {
   display: flex;
   align-items: center;
+
   width: 100%;
   min-height: 76px;
   overflow: hidden;
 
   border-block: 1px solid var(--border);
+
   background: rgba(10, 15, 25, 0.44);
 }
 
 .ticker-track {
   display: flex;
   align-items: center;
+
   width: max-content;
   flex: 0 0 auto;
 
@@ -464,16 +485,20 @@ nav a:hover,
   display: flex;
   align-items: center;
   justify-content: space-around;
+
   flex: 0 0 auto;
   gap: clamp(24px, 4vw, 64px);
+
   padding-inline: clamp(24px, 4vw, 64px);
 }
 
 .ticker-group span {
   color: #aabbd2;
+
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
   letter-spacing: 0.16em;
+
   white-space: nowrap;
 }
 
@@ -518,6 +543,7 @@ nav a:hover,
 .section-rule {
   height: 1px;
   flex: 1;
+
   background: var(--border);
 }
 
@@ -539,6 +565,7 @@ nav a:hover,
 .about-grid h2,
 .contact-panel h2 {
   margin: 0;
+
   font-size: clamp(40px, 4.3vw, 58px);
   font-weight: 700;
   line-height: 1.08;
@@ -569,6 +596,7 @@ nav a:hover,
 
 .about-copy p {
   margin: 0 0 15px;
+
   color: var(--muted);
   font-size: 14px;
   line-height: 1.85;
@@ -576,15 +604,17 @@ nav a:hover,
 
 .availability {
   padding-left: 15px;
+
   border-left: 2px solid var(--blue);
+
   color: var(--text) !important;
   font-weight: 600;
 }
 
 .experience-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
 
   margin-top: 32px;
   padding-block: 22px;
@@ -605,11 +635,37 @@ nav a:hover,
 .experience-item > span:last-child {
   color: var(--muted);
   font-size: 12px;
+  line-height: 1.6;
+}
+
+.language-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+
+  padding-top: 22px;
+}
+
+.language-row > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  font-size: 12px;
+}
+
+.language-row strong {
+  color: var(--text);
+}
+
+.language-row div span {
+  color: var(--muted);
 }
 
 
 /* =========================================================
-   8. PROJECT CARDS
+   8. PROJECTS
    ========================================================= */
 
 .project-list {
@@ -623,6 +679,7 @@ nav a:hover,
   gap: 22px;
 
   padding: 25px 14px;
+
   border-bottom: 1px solid var(--border);
 
   transition:
@@ -633,12 +690,15 @@ nav a:hover,
 
 .project-card:hover {
   transform: translateX(5px);
+
   border-color: rgba(100, 170, 255, 0.36);
+
   background: rgba(34, 60, 94, 0.23);
 }
 
 .project-number {
   padding-top: 3px;
+
   color: var(--subtle);
   font-size: 11px;
 }
@@ -650,6 +710,7 @@ nav a:hover,
 
 .project-content h3 {
   margin: 7px 0 8px;
+
   font-size: 23px;
   letter-spacing: -0.045em;
 }
@@ -667,14 +728,17 @@ nav a:hover,
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+
   margin-top: 13px;
 }
 
 .technology-tags span {
   padding: 6px 9px;
+
   border: 1px solid var(--border);
 
   color: #b7c8dd;
+
   font-family: "IBM Plex Mono", monospace;
   font-size: 9px;
 }
@@ -685,6 +749,7 @@ nav a:hover,
   gap: 10px;
 
   padding-top: 3px;
+
   color: var(--blue-bright);
   font-size: 11px;
   font-weight: 700;
@@ -704,9 +769,16 @@ nav a:hover,
   font-size: 18px;
 }
 
+.project-status {
+  color: var(--subtle);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
 
 /* =========================================================
-   9. SKILLS GRID
+   9. SKILLS
    ========================================================= */
 
 .skills-grid {
@@ -740,6 +812,7 @@ nav a:hover,
 
 .skill-number {
   padding-top: 2px;
+
   color: var(--blue);
   font-size: 10px;
 }
@@ -751,6 +824,7 @@ nav a:hover,
 
 .skill-card p {
   margin: 0;
+
   color: var(--muted);
   font-size: 12px;
   line-height: 1.65;
@@ -776,6 +850,7 @@ nav a:hover,
   padding: 38px 42px;
 
   border: 1px solid rgba(100, 170, 255, 0.24);
+
   background:
     radial-gradient(
       ellipse at 15% 50%,
@@ -815,6 +890,7 @@ nav a:hover,
   justify-content: space-between;
 
   padding: 13px 0;
+
   border-bottom: 1px solid var(--border);
 
   font-size: 13px;
@@ -843,9 +919,11 @@ nav a:hover,
   gap: 18px;
 
   min-height: 76px;
+
   border-top: 1px solid var(--border);
 
   color: var(--subtle);
+
   font-family: "IBM Plex Mono", monospace;
   font-size: 9px;
 }
@@ -860,17 +938,36 @@ nav a:hover,
   font-size: 9px;
 }
 
-.site-footer > a:not(.brand) {
-  transition: color 180ms ease;
-}
-
 .site-footer > a:not(.brand):hover {
   color: var(--blue);
 }
 
 
 /* =========================================================
-   12. ENTRANCE & HOVER ANIMATIONS
+   12. SCROLL REVEAL
+   ========================================================= */
+
+.reveal,
+.reveal-item {
+  opacity: 0;
+  transform: translateY(30px);
+
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible,
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   13. HERO & ORBIT ANIMATIONS
    ========================================================= */
 
 @keyframes rise-in {
@@ -909,10 +1006,11 @@ nav a:hover,
 
 
 /* =========================================================
-   13. RESPONSIVE — TABLETS
+   14. RESPONSIVE — TABLETS
    ========================================================= */
 
 @media (max-width: 900px) {
+
   :root {
     --header-height: 70px;
   }
@@ -939,21 +1037,27 @@ nav a:hover,
     gap: 38px;
   }
 
+  .experience-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .project-card {
     grid-template-columns: 40px minmax(0, 1fr);
   }
 
-  .project-link {
+  .project-action {
     grid-column: 2;
   }
+
 }
 
 
 /* =========================================================
-   14. RESPONSIVE — MOBILE
+   15. RESPONSIVE — MOBILE
    ========================================================= */
 
 @media (max-width: 650px) {
+
   :root {
     --header-height: 66px;
   }
@@ -991,6 +1095,7 @@ nav a:hover,
   .hero {
     grid-template-columns: 1fr;
     gap: 34px;
+
     min-height: auto;
     padding-block: 58px 42px;
   }
@@ -1081,11 +1186,14 @@ nav a:hover,
     margin-top: 25px;
   }
 
-  .experience-item strong {
-    font-size: 13px;
+  .language-row {
+    align-items: start;
+    flex-direction: column;
+    gap: 14px;
   }
 
   .project-card {
+    grid-template-columns: 28px minmax(0, 1fr);
     gap: 10px 14px;
     padding: 21px 4px;
   }
@@ -1098,8 +1206,12 @@ nav a:hover,
     font-size: 12px;
   }
 
-  .project-link {
-    font-size: 10px;
+  .project-action {
+    grid-column: 2;
+  }
+
+  .project-status {
+    white-space: normal;
   }
 
   .skills-grid {
@@ -1144,20 +1256,33 @@ nav a:hover,
   .site-footer > *:nth-child(even) {
     text-align: right;
   }
+
 }
 
 
 /* =========================================================
-   15. ACCESSIBILITY — REDUCED MOTION
+   16. ACCESSIBILITY — REDUCED MOTION
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .reveal,
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
 }
